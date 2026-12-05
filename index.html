@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A little gift for Shree</title>
+    <style>
+      :root {
+        --pink: #f7b8ca;
+        --rose: #d94f79;
+        --ink: #633346;
+        --cream: #fff8fa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+        background: radial-gradient(
+          circle at top,
+          #fff 0,
+          #ffe8ef 48%,
+          #fbd1df 100%
+        );
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+      }
+      .wrap {
+        width: min(680px, 100%);
+        text-align: center;
+      }
+      .eyebrow {
+        font:
+          600 12px Arial,
+          sans-serif;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #a34d6b;
+      }
+      .heading {
+        font-size: clamp(28px, 6vw, 42px);
+        margin: 12px 0 8px;
+      }
+      .sub {
+        font:
+          15px Arial,
+          sans-serif;
+        color: #98677a;
+        margin: 0 0 26px;
+      }
+      .gift-area {
+        display: grid;
+        place-items: center;
+        min-height: 220px;
+      }
+      .gift {
+        position: relative;
+        width: 170px;
+        height: 130px;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        filter: drop-shadow(0 13px 13px #b65c7c33);
+        transition: transform 0.25s;
+      }
+      .gift:hover {
+        transform: translateY(-5px) scale(1.03);
+      }
+      .boxbase {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 88px;
+        background: linear-gradient(135deg, #e96e91, #cb3f70);
+        border-radius: 8px 8px 12px 12px;
+      }
+      .lid {
+        position: absolute;
+        left: 3px;
+        right: 3px;
+        top: 26px;
+        height: 28px;
+        background: linear-gradient(135deg, #f58eaa, #d94f79);
+        border-radius: 7px;
+        z-index: 2;
+        transform-origin: left bottom;
+        transition: transform 0.7s;
+      }
+      .ribbon-v {
+        position: absolute;
+        z-index: 3;
+        left: 73px;
+        top: 26px;
+        bottom: 0;
+        width: 24px;
+        background: #ffe5a8;
+      }
+      .ribbon-h {
+        position: absolute;
+        z-index: 4;
+        left: 12px;
+        right: 12px;
+        top: 66px;
+        height: 17px;
+        background: #ffe5a8;
+      }
+      .bow {
+        position: absolute;
+        z-index: 5;
+        top: 5px;
+        left: 58px;
+        width: 55px;
+        height: 34px;
+      }
+      .bow:before,
+      .bow:after {
+        content: "";
+        position: absolute;
+        width: 28px;
+        height: 23px;
+        border: 8px solid #ffe5a8;
+        border-radius: 80% 80% 15% 80%;
+        transform: rotate(25deg);
+      }
+      .bow:after {
+        left: 25px;
+        transform: scaleX(-1) rotate(25deg);
+      }
+      .gift.open .lid {
+        transform: translate(-13px, -25px) rotate(-22deg);
+      }
+      .tap {
+        font:
+          14px Arial,
+          sans-serif;
+        color: #9c5c72;
+        margin-top: 4px;
+      }
+      .letter {
+        display: none;
+        text-align: left;
+        background: #fffdfd;
+        border: 1px solid #f4c8d5;
+        border-radius: 20px;
+        padding: clamp(20px, 5vw, 34px);
+        box-shadow: 0 18px 55px #a94d6e20;
+        animation: rise 0.65s ease both;
+      }
+      .letter.show {
+        display: block;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .to {
+        font-size: 24px;
+        text-align: center;
+        margin: 0 0 20px;
+        color: #b13f68;
+      }
+      .message {
+        white-space: pre-wrap;
+        line-height: 1.85;
+        font-size: 16px;
+        color: #633346;
+        overflow-wrap: anywhere;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="eyebrow">A little something from the heart</div>
+      <h1 class="heading">For my Shree 💗</h1>
+      <p class="sub">Some words I couldn't say properly…</p>
+      <div class="gift-area" id="giftArea">
+        <button class="gift" id="gift" aria-label="Open the gift">
+          <span class="lid"></span><span class="boxbase"></span
+          ><span class="ribbon-v"></span><span class="ribbon-h"></span
+          ><span class="bow"></span>
+        </button>
+      </div>
+      <p class="tap" id="tap">Tap the gift to open it 🎁</p>
+      <section class="letter" id="letter">
+        <h2 class="to">Dear Shree ❤️‍🩹</h2>
+        <div class="message" id="message"></div>
+        <p class="note">Every word, straight from my heart. ❤️‍🩹</p>
+      </section>
+    </main>
+    <script>
+      const original = `First of All I really sorry for everything ❤️‍🩹
+ Na oru bestfriend da fail ayiten I'm not a good girl and friend but my care and loyal are genuine only for you na unkitta thevaiku palagala unkitta mattum dha na open na erundhen na naan na erundhen but ni enna namba matta I know unnaku eppavum na nadikuren poi soldren  no shree unkitta na Apadi erundhadhu illa en alu kitta share pannadhadhu kuda unkitta share panniruken unna en thozhan na ninaicha alavuku na yaraiyum ninaichu kuda parkala you are my important responsibility priority your friendship is everything to me ennala unna vittu poga mudiyadhu ennaikum na unna vittu pogala shree eppavum matten ni vittu poita peasunadha peasuva ennaku en shree dha vennum unnaku theriyadhu shree o friendship kaga na evolo efforts poduren nu unkitta na edhir parthadhu pasam mattum dha aanal adhu ennaku kidaichadhey illa எப்படியும் na illana unnaku neraiya friends enna remain kuda panna matta you already replace my place shree but na eppavum unna replace Pannala future la kuda ennaku neraiya friends kitaikalam anal unna madhiri yarum erukka mudiyadhu I always promise you you are my last bestfriend anyway namma friendship eppavum ennaku mukiyam I am ready to sorry 1000 times but I don't want to lose you ❤️‍🩹 with or without conversation you are my responsibility my first child dha missed you uyirae 💟 appa pasatha ennaku en lover ku apram oru aann kattunadhu nee dha you keep safe and comfortable for me 🥹❤️‍🩹  ennoda pain la na thappu panne dha but reality ennaku eppavum unna vida edhuvum mukiyam illla`;
+      document.getElementById("message").textContent = original;
+      const gift = document.getElementById("gift");
+      const letter = document.getElementById("letter");
+      gift.addEventListener("click", () => {
+        gift.classList.add("open");
+        document.getElementById("giftArea").classList.add("hidden");
+        document.getElementById("tap").classList.add("hidden");
+        letter.classList.add("show");
+      });
+    </script>
+  </body>
+</html>
